@@ -44,4 +44,25 @@ Edit its `.js` file → **Commit**, then in `index.json` raise its
 `versionCode` (1 → 2) and `version` ("1.0.0" → "1.0.1"). The app shows
 **Update**.
 
+## Logo (icon) of an extension
+
+- **Automatic:** if you set nothing, the app shows the site's own icon
+  (its favicon), taken from `baseUrl` in the extension.
+- **Your own logo:** make an `icons` folder in the repository, upload a
+  square image (PNG, about 128×128), e.g. `icons/mysite.png`, and add this
+  line to the extension's entry in `index.json`:
+
+```json
+"iconUrl": "icons/mysite.png",
+```
+
+  A full address (`https://.../logo.png`) works too.
+
+## "Open in WebView" (🌐)
+
+The 🌐 button on the source page and on each series opens the site inside
+the app. It uses `baseUrl: BASE` in the extension (already in the
+templates). If it's missing, the app uses the first site the extension
+downloaded from.
+
 Use extensions only for sites you're allowed to use.
