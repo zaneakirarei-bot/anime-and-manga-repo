@@ -1,4 +1,16 @@
 {
   "name": "Anime and manga repo",
-  "extensions": []
+  "extensions": [
+    {
+      "id": "animeblkom",
+      "name": "Animeblkom",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "lang": "ar",
+      "type": "anime",
+      "description": "أنمي بالكوم - Arabic subbed anime (animeblkom.net)",
+      "file": "animeblkom.js",
+      "nsfw": false
+    }
+  ]
 }
