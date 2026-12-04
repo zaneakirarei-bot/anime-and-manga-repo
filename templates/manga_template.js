@@ -68,6 +68,9 @@ function firstMatch(html, pattern) {
 
 var source = {
 
+  // The site's address: the app's 🌐 "Open in WebView" button opens it.
+  baseUrl: BASE,
+
   // ===================================================================
   // 1. POPULAR — the grid you see when you open the source
   // ===================================================================
