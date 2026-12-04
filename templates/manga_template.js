@@ -71,6 +71,11 @@ var source = {
   // The site's address: the app's 🌐 "Open in WebView" button opens it.
   baseUrl: BASE,
 
+  // ✏️ WRITE HERE: the site's logo, shown next to the extension in the app.
+  // A direct address of the image ("https://.../logo.png"), or a path on
+  // the site ("/logo.png"). Leave it like this to use the site's own icon.
+  iconUrl: BASE + "/favicon.ico",
+
   // ===================================================================
   // 1. POPULAR — the grid you see when you open the source
   // ===================================================================
