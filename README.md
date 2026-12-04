@@ -28,12 +28,15 @@ In the app: **Browse → Anime extensions** (or Manga extensions) →
   "versionCode": 1,
   "lang": "en",
   "type": "manga",
-  "file": "mysite.js"
+  "file": "mysite.js",
+  "iconUrl": "icons/mysite.png"
 }
 ```
 
    - `id`: lowercase, no spaces, unique, never change it later
    - `type`: `"manga"` or `"anime"`
+   - `iconUrl`: the logo (optional — see below); delete the line to use
+     the logo written in the extension, or the site's own icon
    - put a comma `,` between two entries
 4. **Commit changes**, wait 1–5 minutes, then in the app pull down on the
    extensions list to refresh: the new one shows **Install**.
@@ -46,7 +49,10 @@ Edit its `.js` file → **Commit**, then in `index.json` raise its
 
 ## Logo (icon) of an extension
 
-- **Automatic:** if you set nothing, the app shows the site's own icon
+- **In the extension:** the templates have `iconUrl: BASE + "/favicon.ico"`.
+  Change it to the direct address of the site's logo (or a path like
+  `"/logo.png"`), or leave it to use the site's own icon.
+- **Automatic:** if neither is set, the app shows the site's own icon
   (its favicon), taken from `baseUrl` in the extension.
 - **Your own logo:** make an `icons` folder in the repository, upload a
   square image (PNG, about 128×128), e.g. `icons/mysite.png`, and add this
