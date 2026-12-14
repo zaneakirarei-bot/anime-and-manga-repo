@@ -11,6 +11,17 @@
       "description": "أنمي بالكوم - Arabic subbed anime (animeblkom.net)",
       "file": "animeblkom.js",
       "nsfw": false
+    },
+    {
+      "id": "mangahub",
+      "name": "MangaHub",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "lang": "en",
+      "type": "manga",
+      "description": "English manga (mangahub.io)",
+      "file": "mangahub.js",
+      "nsfw": false
     }
   ]
 }
