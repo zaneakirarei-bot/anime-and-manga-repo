@@ -2,7 +2,8 @@
 //  MKISSA — anime extension for https://mkissa.to  (catalogue)
 //
 //  Made from anime_template.js. Uses the site's open data API
-//  (api.mkissa.net): popular, latest, search, details and the episode list.
+//  (api.mkissa.net), the same lists as https://mkissa.to/anime?tr=sub:
+//  Popular = the site's Top ranking, Latest = newest, plus search, details and the episode list.
 //
 //  Videos: MKissa protects its video links on purpose, so they can't be
 //  played in the app's player. Tap 🌐 (Open in WebView) on the series page
@@ -16,6 +17,9 @@ var PER_PAGE = 26;
 
 var LIST_HASH = "8b319a0fda488e4319f1b6d99093ba12802f3fc039572f39bcc02d5f9b9d9b02";
 var SHOW_HASH = "c6c067496f962fba87c7aaf6c215a40a6d3933c69012bd15e4d8949e58f3c010";
+
+var TOP_HASH = "c947693e2a04dfa9074df5ec01c6c5209fc9f9556f3e5d420dbca97f9d1b6d98";
+var TOP_SIZE = 20;
 
 var SAFE = { allowAdult: false, allowUnknown: false, denyEcchi: false, lite: false };
 
@@ -50,7 +54,7 @@ function listParse(response) {
   var edges = (data(response).shows || {}).edges || [];
   return {
     animes: edges.map(function (s) {
-      return { url: "/anime/" + s._id, title: s.englishName || s.name, thumbnailUrl: image(s.thumbnail) };
+      return { url: "/anime/" + s._id, title: s.name || s.englishName, thumbnailUrl: image(s.thumbnail) };
     }),
     hasNextPage: edges.length >= PER_PAGE
   };
@@ -61,6 +65,22 @@ function showRequest(anime) {
   var s = { forMe: false };
   for (var k in SAFE) s[k] = SAFE[k];
   return api(SHOW_HASH, { _id: id, search: s });
+}
+
+// The "Top" ranking shown on https://mkissa.to/anime?tr=sub (500 titles, 20 a page).
+function topRequest(page) {
+  return api(TOP_HASH, { type: "anime", size: TOP_SIZE, dateRange: 1, page: page, allowAdult: false, allowUnknown: false });
+}
+
+function topParse(response, page) {
+  var top = data(response).queryPopular || {};
+  var cards = (top.recommendations || []).map(function (r) { return r.anyCard; }).filter(Boolean);
+  return {
+    animes: cards.map(function (c) {
+      return { url: "/anime/" + c._id, title: c.name || c.englishName, thumbnailUrl: image(c.thumbnail) };
+    }),
+    hasNextPage: page * TOP_SIZE < (top.total || 0)
+  };
 }
 
 function cleanText(text) {
@@ -78,14 +98,15 @@ function statusOf(text) {
 
 var source = {
 
-  // The 🌐 button opens this site + the series' url ("/anime/ID").
-  baseUrl: "https://mkissa.to",
+  // 🌐 on the source opens https://mkissa.to/anime?tr=sub; on a series it opens
+  // mkissa.to + its url ("/anime/ID"), inside the app.
+  baseUrl: "https://mkissa.to/anime?tr=sub",
 
-  // 1. POPULAR
-  popularRequest: function (page) { return listRequest(page, { sortBy: "Popular" }); },
-  popularParse: function (response, page) { return listParse(response); },
+  // 1. POPULAR — the site's Top ranking
+  popularRequest: function (page) { return topRequest(page); },
+  popularParse: function (response, page) { return topParse(response, page); },
 
-  // 2. LATEST — recently updated
+  // 2. LATEST — newest, as on the page
   latestRequest: function (page) { return listRequest(page, {}); },
   latestParse: function (response, page) { return listParse(response); },
 
@@ -99,7 +120,7 @@ var source = {
     var s = data(response).show;
     return {
       url: anime.url,
-      title: s.englishName || s.name,
+      title: s.name || s.englishName,
       thumbnailUrl: image(s.thumbnail) || anime.thumbnailUrl,
       description: cleanText(s.description),
       genres: s.genres || [],

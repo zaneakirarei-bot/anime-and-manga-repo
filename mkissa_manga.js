@@ -2,7 +2,8 @@
 //  MKISSA MANGA — manga extension for https://mkissa.to  (catalogue)
 //
 //  Made from manga_template.js. Uses the site's open data API
-//  (api.mkissa.net): popular, latest, search, details and the chapter list.
+//  (api.mkissa.net), the same lists as https://mkissa.to/manga:
+//  Popular = the site's Top ranking, Latest = newest, plus search, details and the chapter list.
 //
 //  Pages: MKissa protects its chapter pages on purpose, so they can't be
 //  opened in the app's reader. Tap 🌐 (Open in WebView) on the series page
@@ -16,6 +17,9 @@ var PER_PAGE = 26;
 
 var LIST_HASH = "b276e1bd49b2f9718dc8429035fc2f0a979e6027c561c6dd6605cd751a904331";
 var MANGA_HASH = "a015ad6b39d554548a68c658557761d880ed1907ceb5adfd93fc2ba9bb4b6370";
+
+var TOP_HASH = "c947693e2a04dfa9074df5ec01c6c5209fc9f9556f3e5d420dbca97f9d1b6d98";
+var TOP_SIZE = 20;
 
 var SAFE = { allowAdult: false, allowUnknown: false, denyEcchi: false, lite: false };
 
@@ -50,7 +54,7 @@ function listParse(response) {
   return {
     // the app expects the list under "animes" (same shape for manga)
     animes: edges.map(function (m) {
-      return { url: "/manga/" + m._id, title: m.englishName || m.name, thumbnailUrl: image(m.thumbnail) };
+      return { url: "/manga/" + m._id, title: m.name || m.englishName, thumbnailUrl: image(m.thumbnail) };
     }),
     hasNextPage: edges.length >= PER_PAGE
   };
@@ -61,6 +65,22 @@ function mangaRequest(manga) {
   var s = { forMe: false };
   for (var k in SAFE) s[k] = SAFE[k];
   return api(MANGA_HASH, { _id: id, search: s });
+}
+
+// The "Top" ranking shown on https://mkissa.to/manga (500 titles, 20 a page).
+function topRequest(page) {
+  return api(TOP_HASH, { type: "manga", size: TOP_SIZE, dateRange: 1, page: page, allowAdult: false, allowUnknown: false });
+}
+
+function topParse(response, page) {
+  var top = data(response).queryPopular || {};
+  var cards = (top.recommendations || []).map(function (r) { return r.anyCard; }).filter(Boolean);
+  return {
+    animes: cards.map(function (c) {
+      return { url: "/manga/" + c._id, title: c.name || c.englishName, thumbnailUrl: image(c.thumbnail) };
+    }),
+    hasNextPage: page * TOP_SIZE < (top.total || 0)
+  };
 }
 
 function cleanText(text) {
@@ -78,14 +98,15 @@ function statusOf(text) {
 
 var source = {
 
-  // The 🌐 button opens this site + the series' url ("/manga/ID").
-  baseUrl: "https://mkissa.to",
+  // 🌐 on the source opens https://mkissa.to/manga; on a series it opens
+  // mkissa.to + its url ("/manga/ID"), inside the app.
+  baseUrl: "https://mkissa.to/manga",
 
-  // 1. POPULAR
-  popularRequest: function (page) { return listRequest(page, { sortBy: "Popular" }); },
-  popularParse: function (response, page) { return listParse(response); },
+  // 1. POPULAR — the site's Top ranking
+  popularRequest: function (page) { return topRequest(page); },
+  popularParse: function (response, page) { return topParse(response, page); },
 
-  // 2. LATEST — recently updated
+  // 2. LATEST — newest, as on the page
   latestRequest: function (page) { return listRequest(page, {}); },
   latestParse: function (response, page) { return listParse(response); },
 
@@ -101,7 +122,7 @@ var source = {
     if (m.magazine) genres.push(m.magazine);
     return {
       url: manga.url,
-      title: m.englishName || m.name,
+      title: m.name || m.englishName,
       thumbnailUrl: image(m.thumbnail) || manga.thumbnailUrl,
       description: cleanText(m.description),
       genres: genres,
