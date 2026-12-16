@@ -10,7 +10,8 @@
       "type": "anime",
       "description": "أنمي بالكوم - Arabic subbed anime (animeblkom.net)",
       "file": "animeblkom.js",
-      "nsfw": false
+      "nsfw": false,
+      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/anime-and-manga-repo/main/icons/animeblkom.png"
     },
     {
       "id": "mangahub",
@@ -21,7 +22,8 @@
       "type": "manga",
       "description": "English manga (mangahub.io)",
       "file": "mangahub.js",
-      "nsfw": false
+      "nsfw": false,
+      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/anime-and-manga-repo/main/icons/mangahub.png"
     },
     {
       "id": "fareeqx",
@@ -33,7 +35,7 @@
       "description": "تيم إكس - Arabic manga, manhwa and manhua (fareeqx.com)",
       "file": "fareeqx.js",
       "nsfw": false,
-      "iconUrl": "https://cdn.fareeqx.com/assets/images/favicon.png"
+      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/anime-and-manga-repo/main/icons/teamx.png"
     }
   ]
 }
