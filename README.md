@@ -1,24 +1,50 @@
-# Anime and manga repo
+# Anime App for iPhone
 
-My extension repository for **Anime App** (JavaScript extensions — not the
-Android .apk ones of Aniyomi, which can't run on iPhone).
+An app to watch anime and read manga on iPhone, with extensions, a library,
+downloads and AniList / MyAnimeList tracking.
 
-## The link for the app
+Made by **zanekira**.
+
+## 1. Download the app
+
+Download the newest version:
+**[AnimeApp-2.ipa](https://github.com/zaneakirarei-bot/anime-and-manga-repo/raw/main/app/AnimeApp-2.ipa)**
+
+All versions are in the [app folder](app/). The highest number is the newest.
+
+## 2. Install it on your iPhone
+
+You need a computer (Windows or Mac), the iPhone cable and a free Apple ID.
+
+1. Install **[Sideloadly](https://sideloadly.io)** on the computer.
+2. Connect the iPhone with the cable and open Sideloadly.
+3. Drag the `.ipa` file into Sideloadly, write your Apple ID and press **Start**.
+4. On the iPhone, open **Settings → General → VPN & Device Management**, tap
+   your Apple ID and tap **Trust**.
+5. On iOS 16 or newer, turn on **Settings → Privacy & Security → Developer Mode**
+   (the iPhone restarts).
+
+With a free Apple ID the app works for **7 days**. After that, install it again
+with Sideloadly; your library stays.
+
+## 3. Add the extensions
+
+In the app open **Browse → Anime extensions** (or **Manga extensions**) → **Add repository** and paste this link:
 
 ```
 https://raw.githubusercontent.com/zaneakirarei-bot/anime-and-manga-repo/main/index.json
 ```
 
-In the app: **Browse → Anime extensions** (or Manga extensions) →
-**Add repository** → paste the link above. You add it only once.
+Then tap **Install** next to the extensions you want.
 
-## Add a new extension
+---
 
-1. Open `templates/` and copy `manga_template.js` or `anime_template.js`.
+## For extension makers
+
+1. Copy `templates/manga_template.js` or `templates/anime_template.js`.
 2. Fill every **✏️ WRITE HERE** and save it in the main folder with a new
-   name, e.g. `mysite.js` (here on GitHub: **Add file → Create new file**,
-   paste, **Commit changes**).
-3. Edit `index.json` (pencil icon) and add one entry inside the `[ ]`:
+   name, e.g. `mysite.js`.
+3. Add an entry to `index.json` (put a comma `,` between two entries):
 
 ```json
 {
@@ -33,42 +59,12 @@ In the app: **Browse → Anime extensions** (or Manga extensions) →
 }
 ```
 
-   - `id`: lowercase, no spaces, unique, never change it later
-   - `type`: `"manga"` or `"anime"`
-   - `iconUrl`: the logo (optional — see below); delete the line to use
-     the logo written in the extension, or the site's own icon
-   - put a comma `,` between two entries
-4. **Commit changes**, wait 1–5 minutes, then in the app pull down on the
-   extensions list to refresh: the new one shows **Install**.
+- `id`: lowercase, no spaces, never change it later.
+- `type`: `"manga"` or `"anime"`.
+- `iconUrl` (optional): a logo image in the `icons` folder or a full address.
+  Without it the app uses the site's own icon.
 
-## Fix an extension
-
-Edit its `.js` file → **Commit**, then in `index.json` raise its
-`versionCode` (1 → 2) and `version` ("1.0.0" → "1.0.1"). The app shows
-**Update**.
-
-## Logo (icon) of an extension
-
-- **In the extension:** the templates have `iconUrl: BASE + "/favicon.ico"`.
-  Change it to the direct address of the site's logo (or a path like
-  `"/logo.png"`), or leave it to use the site's own icon.
-- **Automatic:** if neither is set, the app shows the site's own icon
-  (its favicon), taken from `baseUrl` in the extension.
-- **Your own logo:** make an `icons` folder in the repository, upload a
-  square image (PNG, about 128×128), e.g. `icons/mysite.png`, and add this
-  line to the extension's entry in `index.json`:
-
-```json
-"iconUrl": "icons/mysite.png",
-```
-
-  A full address (`https://.../logo.png`) works too.
-
-## "Open in WebView" (🌐)
-
-The 🌐 button on the source page and on each series opens the site inside
-the app. It uses `baseUrl: BASE` in the extension (already in the
-templates). If it's missing, the app uses the first site the extension
-downloaded from.
+**To update an extension:** edit its `.js` file, then in `index.json` raise
+`versionCode` (1 → 2) and `version` ("1.0.0" → "1.0.1"). The app shows **Update**.
 
 Use extensions only for sites you're allowed to use.

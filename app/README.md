@@ -18,7 +18,7 @@ You can install any of them, so if a new one has a problem, go back to the one b
 
 ## The extension repo link
 
-In the app go to **Browse → Extensions → Repos → ➕** and paste:
+In the app open **Browse → Anime extensions** (or **Manga extensions**) → **Add repository** and paste:
 
 ```
 https://raw.githubusercontent.com/zaneakirarei-bot/anime-and-manga-repo/main/index.json
