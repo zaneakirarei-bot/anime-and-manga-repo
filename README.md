@@ -12,7 +12,7 @@ Made by **zanekira**.
 Download the newest version:
 **[Aniumi-16.12.6.ipa](https://github.com/zaneakirarei-bot/zanaki_animanga/raw/main/app/Aniumi-16.12.6.ipa)**
 
-All versions are in the [app folder](app/). Versions are named by date: day.month.year (16.12.6 = 16 December 2026).
+All versions are in the [app folder](app/).
 
 ## 2. Install it on your iPhone
 

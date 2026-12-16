@@ -1,8 +1,6 @@
 # 📱 Aniumi for iPhone: downloads
 
-Versions are named by the date they came out: **day.month.year**
-(the last digit of the year). For example 16 April 2027 is **16.4.7**.
-The newest is at the top.
+The newest version is at the top.
 
 | Version | File (tap to download) | What's new |
 |---|---|---|
