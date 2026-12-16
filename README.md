@@ -1,6 +1,6 @@
-<img src="app/icon.png" width="96" alt="Aniyume icon">
+<img src="app/icon.png" width="96" alt="Aniumi icon">
 
-# Aniyume for iPhone
+# Aniumi for iPhone
 
 An app to watch anime and read manga on iPhone, with extensions, a library,
 downloads and AniList / MyAnimeList tracking.
@@ -10,9 +10,9 @@ Made by **zanekira**.
 ## 1. Download the app
 
 Download the newest version:
-**[Aniyume-3.ipa](https://github.com/zaneakirarei-bot/anime-and-manga-repo/raw/main/app/Aniyume-3.ipa)**
+**[Aniumi-16.12.6.ipa](https://github.com/zaneakirarei-bot/zanaki_animanga/raw/main/app/Aniumi-16.12.6.ipa)**
 
-All versions are in the [app folder](app/). The highest number is the newest.
+All versions are in the [app folder](app/). Versions are named by date: day.month.year (16.12.6 = 16 December 2026).
 
 ## 2. Install it on your iPhone
 
@@ -31,10 +31,10 @@ with Sideloadly; your library stays.
 
 ## 3. Add the extensions
 
-In the app open **Browse → Anime extensions** (or **Manga extensions**) → **Add repository** and paste this link:
+In the app open **Browse**, tap **⋮** at the top right → **Repositories** → **Add**, and paste this link:
 
 ```
-https://raw.githubusercontent.com/zaneakirarei-bot/anime-and-manga-repo/main/index.json
+https://raw.githubusercontent.com/zaneakirarei-bot/zanaki_animanga/main/index.json
 ```
 
 Then tap **Install** next to the extensions you want.
