@@ -71,7 +71,7 @@
       "description": "Manga catalogue: info, covers and chapter counts, no pages (anilist.co)",
       "file": "anilist_manga.js",
       "nsfw": false,
-      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/anime-and-manga-repo/main/icons/anilist.png"
+      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/zanaki_animanga/main/icons/anilist.png"
     }
   ]
 }
