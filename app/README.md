@@ -1,12 +1,15 @@
-# 📱 Anime App for iPhone: downloads
+# 📱 Aniyume for iPhone: downloads
 
 Each version has a number. The **highest number is the newest**.
 You can install any of them, so if a new one has a problem, go back to the one before.
 
 | Version | File (tap to download) | What's new |
 |---|---|---|
-| **2** (newest) | [AnimeApp-2.ipa](https://github.com/zaneakirarei-bot/anime-and-manga-repo/raw/main/app/AnimeApp-2.ipa) | Sites with the "I'm not a robot" check: pass it once in the 🌐 WebView, then the extension works. |
-| **1** | [AnimeApp-1.ipa](https://github.com/zaneakirarei-bot/anime-and-manga-repo/raw/main/app/AnimeApp-1.ipa) | 🌐 WebView opens the site inside the app, extension logos, `baseUrl` / `iconUrl` in the templates. |
+| **3** (newest) | [Aniyume-3.ipa](https://github.com/zaneakirarei-bot/anime-and-manga-repo/raw/main/app/Aniyume-3.ipa) | New name **Aniyume** and new icon. |
+| **2** | [Aniyume-2.ipa](https://github.com/zaneakirarei-bot/anime-and-manga-repo/raw/main/app/Aniyume-2.ipa) | Sites with the "I'm not a robot" check: pass it once in the 🌐 WebView, then the extension works. |
+| **1** | [Aniyume-1.ipa](https://github.com/zaneakirarei-bot/anime-and-manga-repo/raw/main/app/Aniyume-1.ipa) | 🌐 WebView opens the site inside the app, extension logos, `baseUrl` / `iconUrl` in the templates. |
+
+Versions 1 and 2 still show the old name "Anime App" on the iPhone.
 
 ## How to install (from a Windows PC)
 

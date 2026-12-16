@@ -1,4 +1,6 @@
-# Anime App for iPhone
+<img src="app/icon.png" width="96" alt="Aniyume icon">
+
+# Aniyume for iPhone
 
 An app to watch anime and read manga on iPhone, with extensions, a library,
 downloads and AniList / MyAnimeList tracking.
@@ -8,7 +10,7 @@ Made by **zanekira**.
 ## 1. Download the app
 
 Download the newest version:
-**[AnimeApp-2.ipa](https://github.com/zaneakirarei-bot/anime-and-manga-repo/raw/main/app/AnimeApp-2.ipa)**
+**[Aniyume-3.ipa](https://github.com/zaneakirarei-bot/anime-and-manga-repo/raw/main/app/Aniyume-3.ipa)**
 
 All versions are in the [app folder](app/). The highest number is the newest.
 
