@@ -1,5 +1,5 @@
 {
-  "name": "Anime and manga repo",
+  "name": "Zanaki Animanga (anime & manga extensions)",
   "extensions": [
     {
       "id": "animeblkom",
@@ -11,7 +11,7 @@
       "description": "أنمي بالكوم - Arabic subbed anime (animeblkom.net)",
       "file": "animeblkom.js",
       "nsfw": false,
-      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/anime-and-manga-repo/main/icons/animeblkom.png"
+      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/zanaki_animanga/main/icons/animeblkom.png"
     },
     {
       "id": "mangahub",
@@ -23,7 +23,7 @@
       "description": "English manga (mangahub.io)",
       "file": "mangahub.js",
       "nsfw": false,
-      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/anime-and-manga-repo/main/icons/mangahub.png"
+      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/zanaki_animanga/main/icons/mangahub.png"
     },
     {
       "id": "fareeqx",
@@ -35,7 +35,7 @@
       "description": "تيم إكس - Arabic manga, manhwa and manhua (fareeqx.com)",
       "file": "fareeqx.js",
       "nsfw": false,
-      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/anime-and-manga-repo/main/icons/teamx.png"
+      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/zanaki_animanga/main/icons/teamx.png"
     },
     {
       "id": "anilist",
@@ -47,7 +47,7 @@
       "description": "Anime catalogue: info, covers and episode lists, no videos (anilist.co)",
       "file": "anilist.js",
       "nsfw": false,
-      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/anime-and-manga-repo/main/icons/anilist.png"
+      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/zanaki_animanga/main/icons/anilist.png"
     },
     {
       "id": "wcotv",
@@ -59,7 +59,19 @@
       "description": "Cartoons, dubbed and subbed anime, movies (wco.tv)",
       "file": "wcotv.js",
       "nsfw": false,
-      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/anime-and-manga-repo/main/icons/wcotv.png"
+      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/zanaki_animanga/main/icons/wcotv.png"
+    },
+    {
+      "id": "anilist-manga",
+      "name": "AniList Manga",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "lang": "en",
+      "type": "manga",
+      "description": "Manga catalogue: info, covers and chapter counts, no pages (anilist.co)",
+      "file": "anilist_manga.js",
+      "nsfw": false,
+      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/anime-and-manga-repo/main/icons/anilist.png"
     }
   ]
 }
