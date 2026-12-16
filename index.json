@@ -36,6 +36,30 @@
       "file": "fareeqx.js",
       "nsfw": false,
       "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/anime-and-manga-repo/main/icons/teamx.png"
+    },
+    {
+      "id": "anilist",
+      "name": "AniList",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "lang": "en",
+      "type": "anime",
+      "description": "Anime catalogue: info, covers and episode lists, no videos (anilist.co)",
+      "file": "anilist.js",
+      "nsfw": false,
+      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/anime-and-manga-repo/main/icons/anilist.png"
+    },
+    {
+      "id": "wcotv",
+      "name": "WatchCartoonOnline",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "lang": "en",
+      "type": "anime",
+      "description": "Cartoons, dubbed and subbed anime, movies (wco.tv)",
+      "file": "wcotv.js",
+      "nsfw": false,
+      "iconUrl": "https://raw.githubusercontent.com/zaneakirarei-bot/anime-and-manga-repo/main/icons/wcotv.png"
     }
   ]
 }
