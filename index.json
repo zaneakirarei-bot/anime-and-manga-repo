@@ -22,6 +22,18 @@
       "description": "English manga (mangahub.io)",
       "file": "mangahub.js",
       "nsfw": false
+    },
+    {
+      "id": "fareeqx",
+      "name": "Team-X",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "lang": "ar",
+      "type": "manga",
+      "description": "تيم إكس - Arabic manga, manhwa and manhua (fareeqx.com)",
+      "file": "fareeqx.js",
+      "nsfw": false,
+      "iconUrl": "https://cdn.fareeqx.com/assets/images/favicon.png"
     }
   ]
 }
